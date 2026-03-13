@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="app-body">
+  <aside class="sidebar">
+    <div>
+      <div class="brand">UniCare</div>
+      <div class="sub-brand">Student Dashboard</div>
+      <div class="nav">
+        <button onclick="showStudent('overview')">Overview</button>
+        <button onclick="showStudent('report')">Report Issue</button>
+        <button onclick="loadStudentIssues()">My Issues</button>
+      </div>
+    </div>
+    <button class="logout-btn" onclick="logout()">Logout</button>
+  </aside>
+
+  <main class="main-content">
+    <div class="top-bar">
+      <h1>Student Dashboard</h1>
+      <p>Report and track university issues easily</p>
+    </div>
+
+    <section id="overview" class="page active">
+      <div class="cards">
+        <div class="card"><h3>Easy Reporting</h3><p>Raise problems with place, priority and image.</p></div>
+        <div class="card"><h3>Track Status</h3><p>Check Open, In Progress and Resolved updates.</p></div>
+        <div class="card"><h3>Professional UI</h3><p>Designed like a university support portal.</p></div>
+      </div>
+    </section>
+
+    <section id="report" class="page">
+      <div class="panel">
+        <h2>Report New Issue</h2>
+        <div class="form-grid">
+          <input id="title" placeholder="Issue title">
+          <input id="place" placeholder="Problem place (Block / Lab / Hostel)">
+          <select id="category">
+            <option>Infrastructure</option>
+            <option>Electrical</option>
+            <option>Water</option>
+            <option>Hostel</option>
+            <option>Network</option>
+            <option>Cleanliness</option>
+            <option>Security</option>
+          </select>
+          <select id="priority">
+            <option>Low</option>
+            <option>Medium</option>
+            <option>High</option>
+            <option>Critical</option>
+          </select>
+          <textarea id="description" placeholder="Describe the issue clearly"></textarea>
+          <input id="image" type="file" accept="image/*">
+        </div>
+        <button class="primary-btn fit" onclick="submitIssue()">Submit Issue</button>
+        <p id="issueMsg" class="success-text"></p>
+      </div>
+    </section>
+
+    <section id="studentIssuesPage" class="page">
+      <div class="panel">
+        <h2>My Reported Issues</h2>
+        <div id="studentIssues" class="issue-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="../js/app.js"></script>
+</body>
+</html>
