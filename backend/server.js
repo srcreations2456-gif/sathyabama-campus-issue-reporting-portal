@@ -1,4 +1,3 @@
-
 const express = require("express");
 const cors = require("cors");
 const path = require("path");
@@ -16,6 +15,10 @@ app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 
 if (!fs.existsSync(path.join(__dirname, "uploads"))) {
   fs.mkdirSync(path.join(__dirname, "uploads"), { recursive: true });
+}
+
+if (!fs.existsSync(path.join(__dirname, "../database"))) {
+  fs.mkdirSync(path.join(__dirname, "../database"), { recursive: true });
 }
 
 const db = new sqlite3.Database(path.join(__dirname, "../database/university_professional.db"));
@@ -130,6 +133,12 @@ app.get("/api/analytics", (req, res) => {
   });
 });
 
-app.listen(3000, () => {
-  console.log("Professional University Issue Reporting running on http://localhost:3000");
+app.get("/", (req, res) => {
+  res.sendFile(path.join(__dirname, "../frontend/index.html"));
+});
+
+const PORT = process.env.PORT || 3000;
+
+app.listen(PORT, () => {
+  console.log(`Professional University Issue Reporting running on port ${PORT}`);
 });
